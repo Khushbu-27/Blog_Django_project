@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Blog Posts{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if selected_category %}
+            Posts in "{{ selected_category.name }}"
+        {% else %}
+            All Blog Posts
+        {% endif %}
+    </h2>
+    <hr>
+
+    {% for post in blog_posts %}
+        <article>
+            <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
+            <p style="color: gray;">
+                By <strong>{{ post.author }}</strong> |
+                {{ post.created_at|date:"M d, Y" }}
+            </p>
+            <p>{{ post.content|truncatewords:25 }}</p>
+        </article>
+        <hr>
+    {% empty %}
+        <p>No posts available in this category.</p>
+    {% endfor %}
+{% endblock %}

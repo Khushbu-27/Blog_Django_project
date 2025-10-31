@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: lightyellow;
+            margin: 0;
+            padding: 0;
+        }
+        header, footer {
+            background: black;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            display: flex;
+            margin: 20px;
+        }
+        .content {
+            flex: 3;
+            background: white;
+            padding: 20px;
+            margin-right: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px #ccc;
+        }
+        .sidebar {
+            flex: 1;
+            background: lightyellow;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px lightyellow;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Blog</h1>
+        <nav>
+            <a href="{% url 'post_list' %}">Home</a>
+            <a href="{% url 'add_blog' %}">Add Blog</a>
+            <a href="{% url 'recent_posts' %}">Recent Posts</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        <div class="sidebar">
+            <h3>Recent Posts</h3>
+            <ul>
+                {% for post in recent_posts %}
+                    <li><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></li>
+                {% empty %}
+                    <li>No recent posts.</li>
+                {% endfor %}
+            </ul>
+            <h3>Categories</h3>
+            <ul>
+                {% for category in categories %}
+            <li>
+                <a href="{% url 'posts_by_category' category.id %}">
+                    {{ category.name }}
+                </a>
+            </li>
+                {% empty %}
+            <li>No categories found.</li>
+            {% endfor %}
+    </ul>
+
+    <hr>
+        </div>
+    </div>
+
+    <footer>
+        <p>2025 My Blog | Built with Django</p>
+    </footer>
+</body>
+</html>
